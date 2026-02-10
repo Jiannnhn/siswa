@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Pengisian Data Siswa</title>
+  <style>
+    body {
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 420px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+
+    textarea {
+      resize: none;
+      height: 60px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    #status {
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Form Data Siswa</h2>
+
+  <form id="siswaForm">
+    <label>NIS</label>
+    <input type="text" id="NIS" required>
+
+    <label>Nama</label>
+    <input type="text" id="Nama" required>
+
+    <label>Tempat Lahir</label>
+    <input type="text" id="Tempat_Lahir">
+
+    <label>Tanggal Lahir</label>
+    <input type="date" id="Tanggal_Lahir">
+
+    <label>Jenis Kelamin</label>
+    <select id="Jenis_Kelamin">
+      <option value="">-- Pilih --</option>
+      <option value="Laki-laki">Laki-laki</option>
+      <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <label>Alamat</label>
+    <textarea id="Alamat"></textarea>
+
+    <label>No HP</label>
+    <input type="text" id="No_Hp">
+
+    <button type="submit">Simpan</button>
+  </form>
+
+  <p id="status"></p>
+</div>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+  const supabaseUrl = 'https://uukelxfsigrueuribbtf.supabase.co'
+  const supabaseKey = 'sb_publishable_RzDZ7t5EzhrlJoazwUvYpw_z1Xc2rhX'
+  const supabase = createClient(supabaseUrl, supabaseKey)
+
+  const form = document.getElementById('siswaForm')
+  const status = document.getElementById('status')
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const { error } = await supabase
+      .from('siswa')
+      .insert([{
+        "NIS": document.getElementById('NIS').value,
+        "Nama": document.getElementById('Nama').value,
+        "Tempat_Lahir": document.getElementById('Tempat_Lahir').value,
+        "Tanggal_Lahir": document.getElementById('Tanggal_Lahir').value,
+        "Jenis_Kelamin": document.getElementById('Jenis_Kelamin').value,
+        "Alamat": document.getElementById('Alamat').value,
+        "No_Hp": document.getElementById('No_Hp').value
+      }])
+
+    if (error) {
+      status.textContent = error.message
+      status.style.color = 'red'
+      console.error(error)
+    } else {
+      status.textContent = '✅ Data berhasil disimpan'
+      status.style.color = 'green'
+      form.reset()
+    }
+  })
+</script>
+
+</body>
+</html>
